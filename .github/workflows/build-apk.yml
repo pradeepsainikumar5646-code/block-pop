@@ -69,7 +69,7 @@ jobs:
             echo "UNITY_GAME_ID=${UNITY_GAME_ID:-800559951}"
             echo "UNITY_INTERSTITIAL_PLACEMENT=${UNITY_INTERSTITIAL_PLACEMENT:-BP_Interstitial_Android}"
             echo "UNITY_REWARDED_PLACEMENT=${UNITY_REWARDED_PLACEMENT:-BP_Rewarded_Android}"
-            echo "UNITY_TEST_MODE=${UNITY_TEST_MODE:-true}"
+            echo "UNITY_TEST_MODE=${UNITY_TEST_MODE:-false}"
           } > .env
 
       - name: Make Gradle wrapper executable

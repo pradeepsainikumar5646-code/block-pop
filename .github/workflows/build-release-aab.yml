@@ -1,0 +1,85 @@
+name: Build Play Store Release AAB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release-aab:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configure preinstalled Android SDK and install API 37
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37" || "$SDKMANAGER" "platform-tools" "platforms;android-37.0" || true
+
+          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
+            ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+
+      - name: Prepare upload keystore from GitHub Secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Missing KEYSTORE_BASE64, STORE_PASSWORD, or KEY_PASSWORD in GitHub Actions Secrets."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$GITHUB_WORKSPACE/my-upload-key.jks"
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> "$GITHUB_ENV"
+
+      - name: Configure Unity Ads production settings
+        env:
+          UNITY_GAME_ID: ${{ secrets.UNITY_GAME_ID }}
+          UNITY_INTERSTITIAL_PLACEMENT: ${{ secrets.UNITY_INTERSTITIAL_PLACEMENT }}
+          UNITY_REWARDED_PLACEMENT: ${{ secrets.UNITY_REWARDED_PLACEMENT }}
+          UNITY_TEST_MODE: ${{ secrets.UNITY_TEST_MODE }}
+        run: |
+          {
+            echo "UNITY_GAME_ID=${UNITY_GAME_ID:-800559951}"
+            echo "UNITY_INTERSTITIAL_PLACEMENT=${UNITY_INTERSTITIAL_PLACEMENT:-BP_Interstitial_Android}"
+            echo "UNITY_REWARDED_PLACEMENT=${UNITY_REWARDED_PLACEMENT:-BP_Rewarded_Android}"
+            echo "UNITY_TEST_MODE=${UNITY_TEST_MODE:-false}"
+          } > .env
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build Signed Release AAB
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew :app:bundleRelease --no-daemon --stacktrace
+
+      - name: Copy release bundle
+        run: cp app/build/outputs/bundle/release/app-release.aab BlockZeno-release.aab
+
+      - name: Upload Play Store AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BlockZeno-PlayStore-AAB
+          path: BlockZeno-release.aab
+          if-no-files-found: error
