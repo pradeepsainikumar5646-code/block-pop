@@ -771,6 +771,21 @@ fun LevelClearModal(
                 fontSize = 32.sp,
                 color = Color.White,
             )
+            Spacer(modifier = Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Brush.horizontalGradient(listOf(GlossGreenTop, GlossGreenBottom)))
+                    .padding(horizontal = 14.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.level_unlocked_next_format, levelNumber + 1),
+                    fontFamily = FredokaFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    color = Color.White,
+                )
+            }
             Spacer(modifier = Modifier.height(14.dp))
             Column(
                 modifier = Modifier

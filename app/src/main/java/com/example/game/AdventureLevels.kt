@@ -37,7 +37,7 @@ object AdventureLevels {
                     CollectibleType.CALICO to 3,
                     CollectibleType.GINGER to 3,
                 ),
-                targetScore = 250,
+                targetScore = 150,
                 pattern = listOf(
                     "........",
                     ".00..11.",
@@ -63,7 +63,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 3,
                     CollectibleType.SKY_TABBY to 2,
                 ),
-                targetScore = 400,
+                targetScore = 250,
                 pattern = listOf(
                     "4......4",
                     "44....44",
@@ -90,7 +90,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 4,
                     CollectibleType.SKY_TABBY to 3,
                 ),
-                targetScore = 520,
+                targetScore = 380,
                 pattern = listOf(
                     "........",
                     "2.2..2.2",
@@ -118,7 +118,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 5,
                     CollectibleType.SKY_TABBY to 4,
                 ),
-                targetScore = 650,
+                targetScore = 520,
                 pattern = listOf(
                     "0......0",
                     "01.22.10",
@@ -147,7 +147,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 5,
                     CollectibleType.SKY_TABBY to 4,
                 ),
-                targetScore = 750,
+                targetScore = 680,
                 pattern = listOf(
                     "..0..0..",
                     ".00..00.",
@@ -176,7 +176,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 6,
                     CollectibleType.SKY_TABBY to 5,
                 ),
-                targetScore = 880,
+                targetScore = 850,
                 pattern = listOf(
                     "44....44",
                     "4..00..4",
@@ -205,7 +205,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 6,
                     CollectibleType.SKY_TABBY to 5,
                 ),
-                targetScore = 1000,
+                targetScore = 1050,
                 pattern = listOf(
                     "000..000",
                     "0......0",
@@ -234,7 +234,7 @@ object AdventureLevels {
                     CollectibleType.GINGER to 6 + (number / 8),
                     CollectibleType.SKY_TABBY to 6 + (number / 8),
                 ),
-                targetScore = 1100 + (number * 40),
+                targetScore = 1200 + ((number - 8).coerceAtLeast(0) * 180),
                 pattern = listOf(
                     "1.1..2.2",
                     ".110022.",

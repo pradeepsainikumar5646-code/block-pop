@@ -18,6 +18,9 @@
     <string name="adventure_level_label">LEVEL</string>
     <string name="adventure_score_label">SCORE</string>
     <string name="adventure_best_label">BEST</string>
+    <string name="adventure_points_left_format">%1$d left</string>
+    <string name="adventure_goal_label">Reach target to unlock Level %1$d (+20 bonus per pet)</string>
+    <string name="level_unlocked_next_format">Level %1$d Unlocked!</string>
 
     <!-- Settings modal -->
     <string name="settings_title">Settings</string>
@@ -51,7 +54,7 @@
 
     <!-- Info dialogs -->
     <string name="how_to_play_title">How to Play</string>
-    <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, clear rows and columns holding cute pet tiles OR reach the Target Score to clear the level and unlock the next one.</string>
+    <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, hit the Target Score to clear each level and unlock the next one. Clear pet tiles for +20 bonus points!</string>
     <string name="terms_title">Terms of Use</string>
     <string name="terms_body">Block Pop is designed for joyful casual play on your device. No account is required, and your progress, high scores, and preferences stay saved locally on your phone.\n\nPlease enjoy responsibly and take breaks during long sessions.</string>
     <string name="privacy_title">Privacy Policy</string>

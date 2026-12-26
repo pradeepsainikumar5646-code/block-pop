@@ -644,11 +644,8 @@ private fun AdventureHeaderBanner(
     onOpenLevelsMap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val totalGoal = targets.values.sum().coerceAtLeast(1)
-    val done = (totalGoal - remaining.values.sum()).coerceIn(0, totalGoal)
-    val catProgress = done.toFloat() / totalGoal
+    val pointsLeft = (targetScore - score).coerceAtLeast(0)
     val scoreProgress = if (targetScore > 0) (score.toFloat() / targetScore).coerceIn(0f, 1f) else 0f
-    val progress = maxOf(catProgress, scoreProgress)
 
     Row(
         modifier = modifier
@@ -658,9 +655,9 @@ private fun AdventureHeaderBanner(
             .border(1.5.dp, ModalBorderLight.copy(alpha = 0.7f), RoundedCornerShape(20.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Level badge + progress bar (tap to open Levels Map!)
+        // Level badge (tap to open Levels Map!)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
@@ -681,7 +678,7 @@ private fun AdventureHeaderBanner(
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
                     .background(Brush.verticalGradient(listOf(GlossGoldTop, GlossGoldBottom)))
-                    .padding(horizontal = 12.dp, vertical = 2.dp),
+                    .padding(horizontal = 13.dp, vertical = 2.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -692,87 +689,65 @@ private fun AdventureHeaderBanner(
                     color = Color(0xFF472C00),
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
+        }
+
+        // Crystal-clear Target Score bar
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                Text(
+                    text = "$score / $targetScore",
+                    fontFamily = FredokaFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp,
+                    color = Color.White,
+                )
+                Text(
+                    text = if (pointsLeft == 0) {
+                        stringResource(R.string.level_clear_title)
+                    } else {
+                        stringResource(R.string.adventure_points_left_format, pointsLeft)
+                    },
+                    fontFamily = NunitoFontFamily,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 11.sp,
+                    color = if (pointsLeft == 0) GlossGreenTop else CrownGold,
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
             Box(
                 modifier = Modifier
-                    .width(54.dp)
-                    .height(6.dp)
+                    .fillMaxWidth()
+                    .height(12.dp)
                     .clip(RoundedCornerShape(50))
                     .background(skin.modalWell),
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(progress.coerceAtLeast(0.08f))
-                        .height(6.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(GlossGreenTop),
-                )
-            }
-        }
-
-        // Score readout
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = stringResource(R.string.adventure_score_label),
-                fontFamily = NunitoFontFamily,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 11.sp,
-                color = Color.White.copy(alpha = 0.82f),
-            )
-            Text(
-                text = score.toString(),
-                fontFamily = FredokaFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
-                color = Color.White,
-            )
-            Text(
-                text = "/ $targetScore",
-                fontFamily = NunitoFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp,
-                color = CrownGold.copy(alpha = 0.9f),
-            )
-        }
-
-        // Cute Cat Collectible target tracker (matches Screenshot 4!)
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(14.dp))
-                .background(skin.modalWell.copy(alpha = 0.85f))
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            targets.keys.forEach { type ->
-                val left = remaining[type] ?: 0
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Canvas(modifier = Modifier.size(30.dp)) {
-                        drawPetBadgeInRect(
-                            type = type,
-                            topLeft = Offset.Zero,
-                            badgeSize = size.minDimension,
-                            alpha = if (left == 0) 0.5f else 1f,
-                        )
-                    }
-                    if (left == 0) {
-                        Icon(
-                            imageVector = Icons.Rounded.CheckCircle,
-                            contentDescription = "Completed",
-                            tint = GlossGreenTop,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    } else {
-                        Text(
-                            text = left.toString(),
-                            fontFamily = FredokaFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 14.sp,
-                            color = Color.White,
-                        )
-                    }
+                if (scoreProgress > 0f) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(scoreProgress.coerceIn(0.05f, 1f))
+                            .height(12.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(
+                                Brush.horizontalGradient(listOf(GlossGreenTop, GlossGoldTop)),
+                            ),
+                    )
                 }
             }
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = stringResource(R.string.adventure_goal_label, levelNumber + 1),
+                fontFamily = NunitoFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 10.sp,
+                color = Color.White.copy(alpha = 0.78f),
+            )
         }
     }
 }

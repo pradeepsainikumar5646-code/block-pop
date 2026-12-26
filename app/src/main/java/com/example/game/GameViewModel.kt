@@ -354,7 +354,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             currentCombo = current.combo,
         ) ?: return false
 
-        val newScore = current.score + outcome.pointsEarned
+        val petBonus = if (current.mode == GameMode.ADVENTURE) {
+            outcome.collectedCounts.values.sum() * 20
+        } else {
+            0
+        }
+        val movePoints = outcome.pointsEarned + petBonus
+        val newScore = current.score + movePoints
         val isNewBest = newScore > current.bestScore && newScore > 0
         val newBestScore = maxOf(current.bestScore, newScore)
         val newBestCombo = maxOf(current.bestCombo, outcome.newCombo)
@@ -368,9 +374,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             current.levelRemaining
         }
 
-        val allTargetsCollected = updatedRemaining.values.all { it == 0 } && updatedRemaining.isNotEmpty()
-        val targetScoreReached = current.levelTargetScore > 0 && newScore >= current.levelTargetScore
-        val levelWon = current.mode == GameMode.ADVENTURE && (allTargetsCollected || targetScoreReached)
+        val levelWon = current.mode == GameMode.ADVENTURE &&
+            current.levelTargetScore > 0 &&
+            newScore >= current.levelTargetScore
         val newHighestUnlocked = if (levelWon) {
             maxOf(current.highestUnlockedLevel, current.levelNumber + 1)
         } else {
@@ -417,7 +423,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 id = nextFxId(),
                 label = PuzzleEngine.praiseLabelFor(linesCleared, outcome.newCombo, outcome.isAllClear),
                 comboCount = outcome.newCombo,
-                pointsEarned = outcome.pointsEarned,
+                pointsEarned = movePoints,
                 linesCleared = linesCleared,
                 centerRow = avgR,
                 centerCol = avgC,
