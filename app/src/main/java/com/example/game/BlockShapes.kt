@@ -134,12 +134,13 @@ object BlockShapes {
             val colorId = (if (availableColors.isNotEmpty()) availableColors else (0 until colorCount).toList()).random(random)
             usedColors.add(colorId)
 
-            // Attach a cute collectible badge in Adventure mode when targets still remain
-            val openTargets = remainingTargets?.filterValues { it > 0 }?.keys?.toList().orEmpty()
+            // Guarantee a needed collectible badge on slot 1 (prioritizing highest remaining target),
+            // plus a generous chance on other slots so collecting targets always feels brisk and fair.
+            val openEntries = remainingTargets?.filterValues { it > 0 }?.entries?.sortedByDescending { it.value }.orEmpty()
             var collectible: CollectibleType? = null
             var collectibleIdx: Int? = null
-            if (openTargets.isNotEmpty() && (index == 1 || random.nextFloat() < 0.45f)) {
-                collectible = openTargets.random(random)
+            if (openEntries.isNotEmpty() && (index == 0 || random.nextFloat() < 0.65f)) {
+                collectible = if (index == 0) openEntries.first().key else openEntries.random(random).key
                 collectibleIdx = random.nextInt(chosen.offsets.size)
             }
 

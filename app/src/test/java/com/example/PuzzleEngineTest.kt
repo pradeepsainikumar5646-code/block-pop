@@ -131,4 +131,21 @@ class PuzzleEngineTest {
         assertEquals(3, tray.size)
         assertTrue(PuzzleEngine.hasAnyValidMove(board, tray))
     }
+
+    @Test
+    fun generateTray_guaranteesNeededCollectibleBadge() {
+        val board = PuzzleEngine.emptyBoard()
+        var uid = 0L
+        val tray = BlockShapes.generateTray(
+            board = board,
+            nextUid = { ++uid },
+            remainingTargets = mapOf(
+                CollectibleType.CALICO to 1,
+                CollectibleType.GINGER to 4,
+            ),
+            random = Random(7),
+        )
+        assertEquals(CollectibleType.GINGER, tray[0].collectible)
+        assertNotNull(tray[0].collectibleCellIndex)
+    }
 }

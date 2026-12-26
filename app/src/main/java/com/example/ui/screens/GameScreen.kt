@@ -492,8 +492,12 @@ private fun TopHudBar(
                 modifier = Modifier
                     .minimumInteractiveComponentSize()
                     .clip(RoundedCornerShape(50))
-                    .background(skin.modalOuter.copy(alpha = 0.58f))
-                    .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(50))
+                    .background(skin.modalOuter.copy(alpha = if (mode == GameMode.CLASSIC) 0.78f else 0.58f))
+                    .border(
+                        width = if (mode == GameMode.CLASSIC) 1.5.dp else 1.dp,
+                        color = if (mode == GameMode.CLASSIC) CrownGold.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.25f),
+                        shape = RoundedCornerShape(50),
+                    )
                     .clickable(onClick = onToggleMode)
                     .testTag("mode_switch_pill")
                     .padding(horizontal = 12.dp, vertical = 7.dp),
@@ -642,7 +646,9 @@ private fun AdventureHeaderBanner(
 ) {
     val totalGoal = targets.values.sum().coerceAtLeast(1)
     val done = (totalGoal - remaining.values.sum()).coerceIn(0, totalGoal)
-    val progress = done.toFloat() / totalGoal
+    val catProgress = done.toFloat() / totalGoal
+    val scoreProgress = if (targetScore > 0) (score.toFloat() / targetScore).coerceIn(0f, 1f) else 0f
+    val progress = maxOf(catProgress, scoreProgress)
 
     Row(
         modifier = modifier

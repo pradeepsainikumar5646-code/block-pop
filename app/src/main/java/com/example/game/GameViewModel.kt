@@ -368,9 +368,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             current.levelRemaining
         }
 
-        val levelWon = current.mode == GameMode.ADVENTURE &&
-            updatedRemaining.values.all { it == 0 } &&
-            updatedRemaining.isNotEmpty()
+        val allTargetsCollected = updatedRemaining.values.all { it == 0 } && updatedRemaining.isNotEmpty()
+        val targetScoreReached = current.levelTargetScore > 0 && newScore >= current.levelTargetScore
+        val levelWon = current.mode == GameMode.ADVENTURE && (allTargetsCollected || targetScoreReached)
+        val newHighestUnlocked = if (levelWon) {
+            maxOf(current.highestUnlockedLevel, current.levelNumber + 1)
+        } else {
+            current.highestUnlockedLevel
+        }
 
         // Remove placed piece from tray; refill if empty
         val updatedTray = current.tray.toMutableList()
@@ -436,7 +441,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             totalBlocksPlaced = current.stats.totalBlocksPlaced + 1,
             maxLinesSingleMove = maxOf(current.stats.maxLinesSingleMove, linesCleared),
             allClearCount = current.stats.allClearCount + (if (outcome.isAllClear) 1 else 0),
-            highestLevel = maxOf(current.stats.highestLevel, current.highestUnlockedLevel),
+            highestLevel = maxOf(current.stats.highestLevel, newHighestUnlocked),
         )
         val newlyUnlocked = AchievementsCatalog.newlyUnlocked(updatedStats, current.unlockedAchievements)
         val updatedUnlocked = current.unlockedAchievements + newlyUnlocked.map { it.id }
@@ -463,6 +468,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 combo = outcome.newCombo,
                 bestCombo = newBestCombo,
                 isNewBest = it.isNewBest || isNewBest,
+                highestUnlockedLevel = newHighestUnlocked,
                 levelRemaining = updatedRemaining,
                 isLevelClear = levelWon,
                 isGameOver = gameOver,

@@ -1028,32 +1028,21 @@ fun LevelsMapModal(
                 }
             }
 
-            // Unlimited badge + progress subtitle
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 16.dp),
+            // Progress subtitle (keeps levels expanding dynamically without showing "unlimited")
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Brush.horizontalGradient(listOf(GlossGoldTop, GlossGoldBottom)))
+                    .padding(horizontal = 16.dp, vertical = 5.dp)
+                    .testTag("levels_unlocked_badge"),
+                contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(Brush.horizontalGradient(listOf(GlossGoldTop, GlossGoldBottom)))
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.levels_unlimited_badge),
-                        fontFamily = FredokaFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp,
-                        color = Color(0xFF472C00),
-                    )
-                }
                 Text(
                     text = stringResource(R.string.levels_unlocked_format, highestUnlockedLevel),
-                    fontFamily = NunitoFontFamily,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontFamily = FredokaFontFamily,
+                    fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
-                    color = Color.White,
+                    color = Color(0xFF472C00),
                 )
             }
 

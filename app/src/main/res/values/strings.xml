@@ -51,7 +51,7 @@
 
     <!-- Info dialogs -->
     <string name="how_to_play_title">How to Play</string>
-    <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, clear rows and columns holding cute pet tiles to reach every target before running out of space.</string>
+    <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, clear rows and columns holding cute pet tiles OR reach the Target Score to clear the level and unlock the next one.</string>
     <string name="terms_title">Terms of Use</string>
     <string name="terms_body">Block Pop is designed for joyful casual play on your device. No account is required, and your progress, high scores, and preferences stay saved locally on your phone.\n\nPlease enjoy responsibly and take breaks during long sessions.</string>
     <string name="privacy_title">Privacy Policy</string>
@@ -72,7 +72,6 @@
 
     <!-- Levels map -->
     <string name="levels_map_title">Levels</string>
-    <string name="levels_unlimited_badge">UNLIMITED LEVELS</string>
     <string name="levels_unlocked_format">Unlocked: Level %1$d</string>
     <string name="levels_more_coming">More levels unlock as you play!</string>
 
