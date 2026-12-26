@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">Block Pop</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_title">Welcome to Block Pop!</string>
+    <string name="welcome_subtitle_prefix">By playing, you agree to our </string>
+    <string name="welcome_terms_label">Terms of Use</string>
+    <string name="welcome_subtitle_middle"> and </string>
+    <string name="welcome_privacy_label">Privacy Policy</string>
+    <string name="welcome_accept_button">Accept &amp; Play</string>
+
+    <!-- Top bar & modes -->
+    <string name="cd_best_score_crown">Best score crown</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_mode_switch">Switch game mode</string>
+    <string name="mode_classic">Classic</string>
+    <string name="mode_adventure">Levels</string>
+    <string name="adventure_level_label">LEVEL</string>
+    <string name="adventure_score_label">SCORE</string>
+    <string name="adventure_best_label">BEST</string>
+
+    <!-- Settings modal -->
+    <string name="settings_title">Settings</string>
+    <string name="cd_close_settings">Close settings</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_bgm">BGM</string>
+    <string name="settings_vibration">Vibration</string>
+    <string name="cd_decrease_vibration">Decrease vibration</string>
+    <string name="cd_increase_vibration">Increase vibration</string>
+    <string name="settings_adventure_mode">Level Adventure</string>
+    <string name="settings_classic_mode">Classic Mode</string>
+    <string name="settings_how_to_play">How to Play</string>
+    <string name="settings_replay">Replay</string>
+    <string name="settings_skin_prefix">Skin: </string>
+
+    <!-- Skins -->
+    <string name="skin_classic">Classic Blue</string>
+    <string name="skin_sunset">Sunset Arcade</string>
+    <string name="skin_forest">Emerald Forest</string>
+
+    <!-- Game over & level clear -->
+    <string name="game_over_title">No More Moves!</string>
+    <string name="new_best_badge">NEW BEST!</string>
+    <string name="final_score_label">Score</string>
+    <string name="best_score_label">Best</string>
+    <string name="best_combo_label">Best Combo</string>
+    <string name="play_again_button">Play Again</string>
+    <string name="level_clear_title">Level Clear!</string>
+    <string name="next_level_button">Next Level</string>
+    <string name="retry_level_button">Retry Level</string>
+
+    <!-- Info dialogs -->
+    <string name="how_to_play_title">How to Play</string>
+    <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, clear rows and columns holding cute pet tiles to reach every target before running out of space.</string>
+    <string name="terms_title">Terms of Use</string>
+    <string name="terms_body">Block Pop is designed for joyful casual play on your device. No account is required, and your progress, high scores, and preferences stay saved locally on your phone.\n\nPlease enjoy responsibly and take breaks during long sessions.</string>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_body">Your privacy matters. Block Pop runs 100% locally on your device, collects zero personal information, contains zero tracking SDKs, and stores only your scores, level progress, and audio/skin settings on-device.</string>
+    <string name="dialog_ok_button">Got It</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_welcome_hero">Colorful glossy puzzle blocks with a golden crown</string>
+    <string name="cd_tray_piece">Draggable block piece</string>
+    <string name="cd_game_board">8 by 8 block puzzle board</string>
+
+    <!-- Exit controls -->
+    <string name="settings_exit_button">Exit Game</string>
+    <string name="exit_dialog_title">Exit Game?</string>
+    <string name="exit_dialog_body">Your score and board progress are saved automatically.</string>
+    <string name="exit_confirm_button">Exit</string>
+    <string name="exit_cancel_button">Keep Playing</string>
+
+    <!-- Levels map -->
+    <string name="levels_map_title">Levels</string>
+    <string name="levels_unlimited_badge">UNLIMITED LEVELS</string>
+    <string name="levels_unlocked_format">Unlocked: Level %1$d</string>
+    <string name="levels_more_coming">More levels unlock as you play!</string>
+
+    <!-- Achievements -->
+    <string name="achievements_title">Achievements</string>
+    <string name="settings_achievements_button">Achievements</string>
+    <string name="achievement_unlocked_label">ACHIEVEMENT UNLOCKED!</string>
+    <string name="cd_open_achievements">Open achievements</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Block Pop",
+  "description": "Glossy 8x8 block puzzle game featuring Classic endless play, Adventure collectible levels, combo bursts, procedural audio, haptics, and custom skins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
