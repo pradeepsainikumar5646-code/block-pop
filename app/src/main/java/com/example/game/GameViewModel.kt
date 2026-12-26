@@ -41,7 +41,7 @@ data class GameUiState(
     // Adventure mode state
     val levelNumber: Int = 1,
     val highestUnlockedLevel: Int = 1,
-    val levelTargetScore: Int = 250,
+    val levelTargetScore: Int = 150,
     val levelTargets: Map<CollectibleType, Int> = emptyMap(),
     val levelRemaining: Map<CollectibleType, Int> = emptyMap(),
     // Achievements & Stats
@@ -74,44 +74,34 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val saved = repo.stateFlow.first()
             feedback.updateSettings(saved.settings)
 
-            val session = saved.classicSession
-            val initialBoard: List<List<BoardCell?>>
-            val initialTray: List<TrayPiece?>
-            val initialScore: Int
-            val initialCombo: Int
-            val isOver: Boolean
-
-            if (session != null && session.tray.any { it != null }) {
-                initialBoard = session.board
-                initialTray = session.tray
-                initialScore = session.score
-                initialCombo = session.combo
-                isOver = !PuzzleEngine.hasAnyValidMove(initialBoard, initialTray)
-            } else {
-                initialBoard = createInvitingClassicStartBoard()
-                initialTray = BlockShapes.generateTray(initialBoard, ::nextUid)
-                initialScore = 0
-                initialCombo = 0
-                isOver = false
-            }
+            val startLevel = AdventureLevels.getLevel(saved.currentLevel)
+            val initialBoard = PuzzleEngine.createBoardWithStarterBlocks(startLevel)
+            val initialTray = BlockShapes.generateTray(
+                board = initialBoard,
+                nextUid = ::nextUid,
+                remainingTargets = startLevel.targets,
+            )
 
             _uiState.value = GameUiState(
                 isLoading = false,
                 acceptedTerms = saved.acceptedTerms,
-                mode = GameMode.CLASSIC,
+                mode = GameMode.ADVENTURE,
                 board = initialBoard,
                 tray = initialTray,
-                score = initialScore,
-                bestScore = maxOf(saved.bestScore, initialScore),
-                combo = initialCombo,
+                score = 0,
+                bestScore = saved.bestScore,
+                combo = 0,
                 bestCombo = saved.bestCombo,
                 skin = saved.skin,
                 settings = saved.settings,
-                levelNumber = saved.currentLevel,
+                levelNumber = startLevel.levelNumber,
                 highestUnlockedLevel = saved.currentLevel,
+                levelTargetScore = startLevel.targetScore,
+                levelTargets = startLevel.targets,
+                levelRemaining = startLevel.targets,
                 stats = saved.stats,
                 unlockedAchievements = saved.unlockedAchievements,
-                isGameOver = isOver,
+                isGameOver = false,
             )
         }
     }
