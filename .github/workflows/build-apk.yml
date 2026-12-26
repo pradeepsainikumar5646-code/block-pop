@@ -1,4 +1,4 @@
-name: Build Block Pop APK
+name: Build Block Zeno APK
 
 on:
   push:
@@ -58,6 +58,20 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Configure Unity Ads from GitHub Secrets (optional)
+        env:
+          UNITY_GAME_ID: ${{ secrets.UNITY_GAME_ID }}
+          UNITY_INTERSTITIAL_PLACEMENT: ${{ secrets.UNITY_INTERSTITIAL_PLACEMENT }}
+          UNITY_REWARDED_PLACEMENT: ${{ secrets.UNITY_REWARDED_PLACEMENT }}
+          UNITY_TEST_MODE: ${{ secrets.UNITY_TEST_MODE }}
+        run: |
+          {
+            echo "UNITY_GAME_ID=${UNITY_GAME_ID:-800559951}"
+            echo "UNITY_INTERSTITIAL_PLACEMENT=${UNITY_INTERSTITIAL_PLACEMENT:-BP_Interstitial_Android}"
+            echo "UNITY_REWARDED_PLACEMENT=${UNITY_REWARDED_PLACEMENT:-BP_Rewarded_Android}"
+            echo "UNITY_TEST_MODE=${UNITY_TEST_MODE:-true}"
+          } > .env
+
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
@@ -65,20 +79,20 @@ jobs:
         run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Rename APK for easy mobile install
-        run: cp app/build/outputs/apk/debug/app-debug.apk BlockPop.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk BlockZeno.apk
 
       - name: Upload APK as Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BlockPop-APK
-          path: BlockPop.apk
+          name: BlockZeno-APK
+          path: BlockZeno.apk
           if-no-files-found: error
 
       - name: Publish APK to GitHub Releases (direct download)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
-          name: Block Pop Latest APK
-          body: Tap BlockPop.apk below to download and install directly on your Android phone.
-          files: BlockPop.apk
+          name: Block Zeno Latest APK
+          body: Tap BlockZeno.apk below to download and install directly on your Android phone.
+          files: BlockZeno.apk
           make_latest: true

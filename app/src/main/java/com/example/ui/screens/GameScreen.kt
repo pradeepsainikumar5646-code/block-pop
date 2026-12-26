@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -68,6 +69,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.ads.UnityAdsManager
+import com.example.ads.findActivity
 import com.example.R
 import com.example.game.BOARD_SIZE
 import com.example.game.CollectibleType
@@ -148,6 +152,9 @@ fun BlockPopApp(
     // High-performance drag controller (read ONLY inside Canvas draw scopes -> ZERO lag!)
     var boardRectInRoot by remember { mutableStateOf(Rect.Zero) }
     val dragController = remember { DragController() }
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val isRewardedReady by UnityAdsManager.isRewardedReady.collectAsStateWithLifecycle()
 
     val density = LocalDensity.current
     val touchLiftPx = with(density) {
@@ -370,17 +377,21 @@ fun BlockPopApp(
                 )
             }
 
-            // Level Clear Modal
+            // Level Clear Modal (shows Interstitial strictly after every 3rd level clear)
             if (state.isLevelClear) {
                 LevelClearModal(
                     skin = state.skin,
                     levelNumber = state.levelNumber,
                     score = state.score,
-                    onNextLevel = viewModel::nextAdventureLevel,
+                    onNextLevel = {
+                        UnityAdsManager.recordLevelClearAndMaybeShowInterstitial(activity) {
+                            viewModel.nextAdventureLevel()
+                        }
+                    },
                 )
             }
 
-            // Game Over Modal
+            // Game Over Modal (with Rewarded "Watch Ad & Continue" option)
             if (state.isGameOver) {
                 GameOverModal(
                     skin = state.skin,
@@ -389,6 +400,13 @@ fun BlockPopApp(
                     bestCombo = state.bestCombo,
                     isNewBest = state.isNewBest,
                     isAdventure = state.mode == GameMode.ADVENTURE,
+                    canWatchAdToContinue = !state.reviveUsedThisRound && isRewardedReady,
+                    onWatchAdContinue = {
+                        UnityAdsManager.showRewarded(
+                            activity = activity,
+                            onRewardEarned = viewModel::continueAfterRewardedAd,
+                        )
+                    },
                     onRetry = viewModel::replayCurrentMode,
                     onRequestExit = { showExitConfirm = true },
                 )

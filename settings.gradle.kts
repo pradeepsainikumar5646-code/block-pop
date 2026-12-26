@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Block Pop"
+rootProject.name = "Block Zeno"
 
 include(":app")

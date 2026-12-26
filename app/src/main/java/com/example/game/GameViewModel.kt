@@ -38,6 +38,7 @@ data class GameUiState(
     val activeInfoDialog: InfoDialogType? = null,
     val isGameOver: Boolean = false,
     val isLevelClear: Boolean = false,
+    val reviveUsedThisRound: Boolean = false,
     // Adventure mode state
     val levelNumber: Int = 1,
     val highestUnlockedLevel: Int = 1,
@@ -289,6 +290,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 showSettings = keepSettingsOpen,
                 isGameOver = false,
                 isLevelClear = false,
+                reviveUsedThisRound = false,
                 praiseEvent = null,
                 clearEffects = emptyList(),
                 lastPlacedCells = emptySet(),
@@ -316,6 +318,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 showSettings = false,
                 isGameOver = false,
                 isLevelClear = false,
+                reviveUsedThisRound = false,
                 levelNumber = config.levelNumber,
                 levelTargetScore = config.targetScore,
                 levelTargets = config.targets,
@@ -324,6 +327,61 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 clearEffects = emptyList(),
                 lastPlacedCells = emptySet(),
             )
+        }
+    }
+
+    fun continueAfterRewardedAd() {
+        val current = _uiState.value
+        if (!current.isGameOver || current.reviveUsedThisRound) return
+
+        // Clear the center 4x4 area so the player gets generous breathing room to continue!
+        val mutable = current.board.map { it.toMutableList() }
+        val clearedCells = mutableListOf<Pair<GridPos, BoardCell>>()
+        for (r in 2..5) {
+            for (c in 2..5) {
+                mutable[r][c]?.let { cell ->
+                    clearedCells.add(GridPos(r, c) to cell)
+                    mutable[r][c] = null
+                }
+            }
+        }
+        val clearedBoard = mutable.map { it.toList() }
+        val freshTray = BlockShapes.generateTray(
+            board = clearedBoard,
+            nextUid = ::nextUid,
+            remainingTargets = if (current.mode == GameMode.ADVENTURE) current.levelRemaining else null,
+        )
+
+        feedback.playLevelClear()
+        val fx = if (clearedCells.isNotEmpty()) {
+            ClearEffect(
+                id = nextFxId(),
+                clearedCells = clearedCells,
+                clearedRows = listOf(3, 4),
+                clearedCols = listOf(3, 4),
+                primaryColorId = 0,
+            )
+        } else {
+            null
+        }
+
+        _uiState.update {
+            it.copy(
+                board = clearedBoard,
+                tray = freshTray,
+                isGameOver = false,
+                reviveUsedThisRound = true,
+                clearEffects = if (fx != null) it.clearEffects + fx else it.clearEffects,
+                boardShakeToken = nextFxId(),
+            )
+        }
+        if (fx != null) {
+            viewModelScope.launch {
+                delay(560)
+                _uiState.update { state ->
+                    state.copy(clearEffects = state.clearEffects.filterNot { it.id == fx.id })
+                }
+            }
         }
     }
 

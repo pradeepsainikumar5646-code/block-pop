@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PlayCircleFilled
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.SportsEsports
@@ -569,6 +570,8 @@ fun GameOverModal(
     bestCombo: Int,
     isNewBest: Boolean,
     isAdventure: Boolean,
+    canWatchAdToContinue: Boolean = false,
+    onWatchAdContinue: () -> Unit = {},
     onRetry: () -> Unit,
     onRequestExit: () -> Unit,
 ) {
@@ -647,7 +650,37 @@ fun GameOverModal(
                 }
             }
 
-            Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(20.dp))
+
+            if (canWatchAdToContinue) {
+                GlossyArcadeButton(
+                    onClick = onWatchAdContinue,
+                    topColor = GlossGoldTop,
+                    bottomColor = GlossGoldBottom,
+                    shadowColor = GlossGoldShadow,
+                    testTag = "watch_ad_continue_button",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(58.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.PlayCircleFilled,
+                        contentDescription = null,
+                        tint = Color(0xFF3E2600),
+                        modifier = Modifier.size(26.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = stringResource(R.string.watch_ad_continue_button),
+                        fontFamily = FredokaFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 19.sp,
+                        color = Color(0xFF3E2600),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+            }
 
             GlossyArcadeButton(
                 onClick = onRetry,

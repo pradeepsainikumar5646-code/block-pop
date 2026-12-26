@@ -1,8 +1,8 @@
 <resources>
-    <string name="app_name">Block Pop</string>
+    <string name="app_name">Block Zeno</string>
 
     <!-- Welcome screen -->
-    <string name="welcome_title">Welcome to Block Pop!</string>
+    <string name="welcome_title">Welcome to Block Zeno!</string>
     <string name="welcome_subtitle_prefix">By playing, you agree to our </string>
     <string name="welcome_terms_label">Terms of Use</string>
     <string name="welcome_subtitle_middle"> and </string>
@@ -51,14 +51,15 @@
     <string name="level_clear_title">Level Clear!</string>
     <string name="next_level_button">Next Level</string>
     <string name="retry_level_button">Retry Level</string>
+    <string name="watch_ad_continue_button">Watch Ad &amp; Continue</string>
 
     <!-- Info dialogs -->
     <string name="how_to_play_title">How to Play</string>
     <string name="how_to_play_body">Drag colorful blocks from the bottom tray onto the 8x8 board.\n\nFill any complete horizontal row or vertical column to blast it clear and score points!\n\nClear lines on consecutive turns to build huge Combo streaks and glowing bursts.\n\nIn Levels mode, hit the Target Score to clear each level and unlock the next one. Clear pet tiles for +20 bonus points!</string>
     <string name="terms_title">Terms of Use</string>
-    <string name="terms_body">Block Pop is designed for joyful casual play on your device. No account is required, and your progress, high scores, and preferences stay saved locally on your phone.\n\nPlease enjoy responsibly and take breaks during long sessions.</string>
+    <string name="terms_body">Block Zeno is designed for joyful casual play on your device. No account is required, and your progress, high scores, and preferences stay saved locally on your phone.\n\nPlease enjoy responsibly and take breaks during long sessions.</string>
     <string name="privacy_title">Privacy Policy</string>
-    <string name="privacy_body">Your privacy matters. Block Pop runs 100% locally on your device, collects zero personal information, contains zero tracking SDKs, and stores only your scores, level progress, and audio/skin settings on-device.</string>
+    <string name="privacy_body">Your privacy matters. Block Zeno saves your scores, level progress, and settings locally on your device. When ads are enabled, this app uses Unity Ads to show optional rewarded and interstitial ads, which may process device identifiers (such as the Android Advertising ID) and ad performance data in accordance with Unity\'s Privacy Policy.</string>
     <string name="dialog_ok_button">Got It</string>
 
     <!-- Accessibility descriptions -->
